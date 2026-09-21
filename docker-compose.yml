@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: weggy-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: weggy_bck
+      POSTGRES_USER: weggy
+      POSTGRES_PASSWORD: weggy2026#
+    ports:
+      - "5432:5432"
+    volumes:
+      - weggy_pgdata:/var/lib/postgresql/data
+
+volumes:
+  weggy_pgdata:
